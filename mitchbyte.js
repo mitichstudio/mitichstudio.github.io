@@ -14,6 +14,13 @@
 
   // ---- countdown to the next episode
   const EPS = $$(".mb-ep").map(el => ({ el, date: new Date(el.dataset.date), title: el.querySelector("h3").textContent, n: el.querySelector(".mb-ep__n").textContent }));
+  // after the last episode on the page: a new episode every 4 days at 20:00 CET (up to Episode 20)
+  const EVERY_DAYS = 4, LAST_EP = 20;
+  const NEXT_TITLES = { 5: "Influencer Island" };        // add titles here when they are announced
+  for (let n = EPS.length + 1; n <= LAST_EP; n++) {
+    const prev = EPS[EPS.length - 1].date;
+    EPS.push({ el: null, date: new Date(+prev + EVERY_DAYS * 86400000), title: NEXT_TITLES[n] || "Episode " + n, n: "EP " + n });
+  }
   const fmtLocal = d => d.toLocaleString(undefined, { weekday: "long", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const fmtDay = d => d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
   const LIVE_WINDOW = 30 * 60 * 1000; // "premiering now" for 30 minutes
@@ -23,7 +30,15 @@
     // episode badges
     let nextSet = false;
     EPS.forEach(ep => {
+      if (!ep.el) return;
       const s = ep.el.querySelector(".mb-ep__status");
+      // a locked (classified) episode that is out gets its YouTube link automatically
+      if (now >= ep.date && !ep.el.querySelector(".mb-link")) {
+        const a = document.createElement("a");
+        a.className = "mb-link"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Watch on YouTube →";
+        a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent("Mitch Byte " + ep.title);
+        ep.el.querySelector(".mb-ep__body").appendChild(a);
+      }
       if (now >= ep.date) { s.textContent = "Out now"; s.className = "mb-ep__status is-out"; }
       else if (!nextSet) { s.textContent = "Next · " + fmtDay(ep.date); s.className = "mb-ep__status is-next"; nextSet = true; }
       else { s.textContent = "Coming " + fmtDay(ep.date); s.className = "mb-ep__status"; }
@@ -51,7 +66,7 @@
     box.classList.remove("mb-count--live");
     const first = next === EPS[0];
     $("#heroStatus").textContent = first ? "Series premiere · Episode 1" : `New episode · ${next.n} · Out now: ${EPS[EPS.indexOf(next) - 1].n}`;
-    $("#countLabel").textContent = `${next.n} “${next.title}” ${first ? "premieres" : "drops"} in`;
+    $("#countLabel").textContent = next.title.startsWith("Episode ") ? `${next.n} drops in` : `${next.n} “${next.title}” ${first ? "premieres" : "drops"} in`;
     $("#localTime").textContent = "Your time: " + fmtLocal(next.date);
     $("#ytLabel").textContent = first ? "Set a reminder on YouTube" : "Watch on YouTube";
     let d = Math.max(0, next.date - now) / 1000;
