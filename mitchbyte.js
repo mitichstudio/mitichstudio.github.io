@@ -14,7 +14,7 @@
 
   // ---- countdown to the next episode
   const EPS = $$(".mb-ep").map(el => ({ el, date: new Date(el.dataset.date), title: el.querySelector("h3").textContent, n: el.querySelector(".mb-ep__n").textContent }));
-  // after the last episode on the page: a new episode every 4 days at 20:00 CET (up to Episode 20)
+  // after the last episode on the page: a new episode every 4 days, same time as the last one (up to Episode 20)
   const EVERY_DAYS = 4, LAST_EP = 20;
   const NEXT_TITLES = { 5: "Influencer Island" };        // add titles here when they are announced
   for (let n = EPS.length + 1; n <= LAST_EP; n++) {
