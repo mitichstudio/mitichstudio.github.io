@@ -130,4 +130,29 @@
   $$(".mb-head, .mb-story__text, .mb-tv, .mb-ep, .mb-card, .mb-files__text, .mb-join__in > *").forEach(el => { el.classList.add("mb-reveal"); io.observe(el); });
 
   $("#year").textContent = new Date().getFullYear();
+
+  // ---- studio: media viewer, moving previews, contact form
+  const view = $("#stView"), stage = $("div", view);
+  $$("[data-video], [data-image]").forEach(el => el.addEventListener("click", () => {
+    const n = document.createElement(el.dataset.video ? "video" : "img");
+    if (el.dataset.video) { n.controls = n.autoplay = n.playsInline = true; } else n.alt = el.dataset.title;
+    n.src = el.dataset.video || el.dataset.image;
+    stage.replaceChildren(n); view.showModal();
+  }));
+  $("button", view).addEventListener("click", () => view.close());
+  view.addEventListener("click", e => { if (e.target === view) view.close(); });
+  view.addEventListener("close", () => stage.replaceChildren());
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    $$(".st-tile video").forEach(v => new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .3 }).observe(v));
+
+  const EMAIL = "mitichstudio@gmail.com", form = $("#studioForm"), hint = $("#studioHint");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const f = new FormData(form), val = k => String(f.get(k) || "").trim();
+    const bad = ["name", "message"].filter(k => { form.elements[k].classList.toggle("is-invalid", !val(k)); return !val(k); });
+    if (bad.length) { hint.textContent = "Please add your name and a message."; form.elements[bad[0]].focus(); return; }
+    const body = ["Hi Mitich Studio,", "", val("message"), "", "Service: " + val("service"), val("channel") ? "Channel: " + val("channel") : null, "", "– " + val("name")].filter(l => l !== null).join("\n");
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Project inquiry – " + val("service"))}&body=${encodeURIComponent(body)}`;
+    hint.textContent = "Your email app should open now. If not, write to " + EMAIL;
+  });
 })();

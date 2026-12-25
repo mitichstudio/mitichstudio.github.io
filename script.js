@@ -1,4 +1,4 @@
-// Mitich Studio – studio website
+// Mitich Logic – home page
 const EMAIL = "mitichstudio@gmail.com";
 
 // ---- nav: background on scroll + mobile menu
@@ -118,14 +118,14 @@ form.addEventListener("submit", (e) => {
   });
   if (!ok) { showToast("Please add your name and a message"); return; }
 
-  const subject = `Project inquiry – ${f.get("service")}`;
+  const subject = `Mitich Logic – ${f.get("service")}`;
   const body = [
-    `Hi Mitich Studio,`,
+    `Hi Mitich Logic,`,
     ``,
     String(f.get("message")).trim(),
     ``,
-    `Service: ${f.get("service")}`,
-    f.get("channel") ? `Channel: ${String(f.get("channel")).trim()}` : null,
+    `About: ${f.get("service")}`,
+    f.get("channel") ? `Episode: ${String(f.get("channel")).trim()}` : null,
     ``,
     `– ${String(f.get("name")).trim()}`,
   ].filter((l) => l !== null).join("\n");
@@ -137,8 +137,3 @@ form.addEventListener("submit", (e) => {
 // ---- footer year
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-// Mitch Byte promo: say "out now" once the premiere has started
-(() => {
-  const el = document.getElementById("mbPromoWhen");
-  if (el && Date.now() >= new Date("2026-12-12T20:00:00+01:00")) el.textContent = "out now on YouTube";
-})();

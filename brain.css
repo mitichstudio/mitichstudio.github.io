@@ -1,0 +1,26 @@
+/* ===== Mitich Systems AI – the brain and its two branches (bottom of every page) ===== */
+.sys { position: relative; overflow: hidden; isolation: isolate; padding: clamp(70px, 9vw, 120px) 0 clamp(60px, 7vw, 90px); text-align: center; color: #e9eef8;
+  font: 500 17px/1.6 "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  background: radial-gradient(ellipse 46% 44% at 50% 44%, #16283f 0%, #0a1220 55%, transparent 100%), #04070d; }
+.sys__in { width: min(1100px, 100% - 40px); margin-inline: auto; }
+.sys h2 { font: 800 clamp(1.7rem, 3.6vw, 2.7rem)/1.15 "Avenir Next", "Avenir", "Segoe UI", sans-serif; letter-spacing: -.02em; margin: 0 0 12px; color: #fff; }
+.sys p { margin: 0 auto; max-width: 54ch; color: #a4b1c8; }
+.sys__brain { position: relative; width: min(860px, 100%); aspect-ratio: 1.45; margin: 6px auto 0; touch-action: pan-y; cursor: grab; }
+.sys__brain:active { cursor: grabbing; }
+.sys__brain canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s; }
+.sys__brain.is-3d canvas { opacity: 1; }
+.sys__name { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: clamp(1.6rem, 5vw, 3rem); letter-spacing: .02em; color: #fff; pointer-events: none; }
+.sys__brain:not(.no-3d) .sys__name { opacity: 0; }
+.sys__lines { display: block; width: min(760px, 86%); height: 74px; margin: -6px auto 0; overflow: visible; }
+.sys__lines path { fill: none; stroke-width: 2; opacity: .4; }
+.sys__lines .run { opacity: 1; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 26 420; animation: sysrun 2.6s linear infinite; }
+@keyframes sysrun { from { stroke-dashoffset: 26; } to { stroke-dashoffset: -420; } }
+.sys__two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 4vw, 60px); max-width: 900px; margin: 0 auto; }
+.sys__b { display: flex; align-items: center; gap: 18px; text-align: left; padding: 18px 22px; border-radius: 18px; color: inherit; text-decoration: none; background: linear-gradient(180deg, #131c2c, #0b121e); border: 1px solid rgba(255, 255, 255, .1); border-top: 2px solid var(--b); transition: transform .3s, border-color .3s; }
+.sys__b:hover { transform: translateY(-4px); border-color: var(--b); }
+.sys__b img { width: 64px; height: 64px; border-radius: 50%; flex: none; }
+.sys__b b { display: block; font-size: 1.15rem; font-weight: 800; color: #fff; }
+.sys__b small { display: block; color: #a4b1c8; font-size: .9rem; line-height: 1.4; }
+.sys__b em { font-style: normal; font-weight: 700; font-size: .9rem; color: var(--b); }
+@media (max-width: 640px) { .sys__two { grid-template-columns: 1fr; } .sys__lines { display: none; } .sys__two { margin-top: 18px; } .sys__brain { width: calc(100% + 20px); margin-inline: -10px; aspect-ratio: 1.12; } }
+@media (prefers-reduced-motion: reduce) { .sys__lines .run { animation: none; opacity: 0; } }

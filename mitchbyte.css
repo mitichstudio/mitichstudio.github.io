@@ -214,3 +214,34 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .mb-reveal { opacity: 1; transform: none; }
 }
+
+/* ----- Mitich Studio part ----- */
+html { overflow-x: clip; }
+.mb-sec#studio .mb-head__lead { max-width: 60ch; margin-inline: auto; }
+.st-logo { width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 1rem; display: block; }
+.st-work { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, 220px); gap: 20px; }
+.st-tile { position: relative; padding: 0; overflow: hidden; border: 4px solid var(--black); border-radius: 20px; box-shadow: var(--shadow); background: var(--ink); color: var(--white); cursor: pointer; text-align: left; font: inherit; transition: transform .15s; }
+.st-tile:hover { transform: translate(-3px, -3px); }
+.st-tile--big { grid-row: span 2; }
+.st-tile img, .st-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.st-tile span { position: absolute; inset: auto 0 0; padding: 2.4rem 1.1rem .8rem; background: linear-gradient(transparent, rgba(6, 5, 15, .92)); }
+.st-tile b { display: block; font: 400 1.3rem var(--head); } .st-tile small { color: var(--muted); font-weight: 800; }
+.st-play { position: absolute; right: 18px; top: 18px; width: 58px; height: 58px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--black); }
+.st-play::after { content: ""; position: absolute; left: 20px; top: 14px; border: solid transparent; border-width: 12px 0 12px 19px; border-left-color: var(--ink); }
+.st-serv { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem 2.4rem; color: var(--muted); }
+.st-serv li { border-top: 3px solid var(--black); padding-top: .9rem; }
+.st-serv b, .st-steps b { display: block; font: 400 1.25rem var(--head); color: var(--white); }
+.st-steps { list-style: none; counter-reset: s; margin: 3.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; color: var(--ink); }
+.st-steps li { counter-increment: s; background: var(--white); border: 3px solid var(--black); border-radius: 18px; box-shadow: var(--shadow); padding: 1rem 1.1rem 1.2rem; font-size: .98rem; line-height: 1.45; }
+.st-steps li::before { content: counter(s); font: 400 2.2rem/1 var(--head); color: var(--pink); } .st-steps b { color: var(--ink); margin: .2rem 0; }
+.st-contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.st-contact p { color: var(--muted); } .st-mail { font: 400 clamp(1.2rem, 2.4vw, 1.7rem) var(--head); color: var(--yellow); text-underline-offset: 5px; }
+.st-form { display: grid; gap: 1rem; background: var(--ink); border: 4px solid var(--black); border-radius: 22px; box-shadow: var(--shadow); padding: 1.5rem; }
+.st-form label { display: grid; gap: .35rem; font-weight: 900; font-size: .92rem; }
+.st-form input, .st-form select, .st-form textarea { width: 100%; font: 700 1rem var(--body); color: var(--white); background: var(--night); border: 3px solid var(--black); border-radius: 12px; padding: .75em .9em; resize: vertical; }
+.st-form ::placeholder { color: #8d88b5; } .st-form .is-invalid { border-color: var(--red); } .st-form .mb-btn { justify-content: center; } .st-hint { margin: 0; font-size: .86rem; }
+.st-view { width: min(1000px, 94vw); padding: 0; border: 4px solid var(--black); border-radius: 18px; background: var(--ink); overflow: visible; }
+.st-view::backdrop { background: rgba(6, 5, 15, .86); } .st-view video, .st-view img { display: block; width: 100%; max-height: 82vh; object-fit: contain; border-radius: 14px; }
+.st-view button { position: absolute; right: -14px; top: -18px; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--black); background: var(--yellow); font: 400 1.5rem/1 var(--head); cursor: pointer; z-index: 2; }
+@media (max-width: 860px) { .st-serv, .st-steps { grid-template-columns: 1fr 1fr; } .st-contact { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .st-work { grid-template-columns: 1fr 1fr; grid-template-rows: 210px 150px; } .st-tile--big { grid-row: auto; grid-column: span 2; } .st-tile:not(.st-tile--big) small { display: none; } .st-tile:not(.st-tile--big) b { font-size: 1.05rem; } .st-serv, .st-steps { grid-template-columns: 1fr; } .st-view button { right: 6px; } }
