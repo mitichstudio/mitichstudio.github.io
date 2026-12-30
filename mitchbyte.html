@@ -3,342 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mitich Studio – Home of MITCH BYTE, the Animated Series</title>
-  <meta name="description" content="Mitich Studio is an animation studio and the home of MITCH BYTE, an original animated spy comedy. Also custom 3D intros, video editing, logos, banners and thumbnails made from scratch.">
-  <meta name="theme-color" content="#0d0b24">
+  <title>Mitich Studio | The home of Mitch Byte</title>
+  <meta name="description" content="Mitich Studio is an animation studio and the home of Mitch Byte, an original animated spy comedy. Also intros, editing, logos and thumbnails.">
+  <meta name="theme-color" content="#110f16">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MITCH BYTE – New Animated Series">
-  <meta property="og:description" content="One click away from chaos. An original animated spy comedy from Mitich Studio.">
-  <meta property="og:image" content="assets/mitchbyte/cast-wide.jpg">
+  <meta property="og:title" content="Mitich Studio | The home of Mitch Byte">
+  <meta property="og:description" content="Mitich Studio is an animation studio and the home of Mitch Byte, an original animated spy comedy. Also intros, editing, logos and thumbnails.">
+  <meta property="og:image" content="https://mitichstudio.github.io/assets/studio/danube.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="mitchbyte.css?v=3">
-  <link rel="stylesheet" href="brain.css?v=1">
+  <link rel="stylesheet" href="site.css?v=1">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-  <!-- ============ NAV ============ -->
-  <header class="mb-nav" id="top">
-    <div class="mb-wrap mb-nav__in">
-      <a href="#top" class="mb-logo">MITCH <span>BYTE</span><i></i></a>
-      <nav class="mb-nav__links" id="mbMenu" aria-label="Mitch Byte">
-        <a href="#trailer">Trailer</a>
-        <a href="#episodes">Episodes</a>
-        <a href="#characters">Characters</a>
-        <a href="#files">Files</a>
-        <a href="#studio">Studio</a>
-        <a href="#contact">Contact</a>
-        <a href="index.html" class="mb-nav__studio">Mitich Logic →</a>
-      </nav>
-      <button class="mb-nav__btn" id="mbMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mbMenu"><span></span><span></span></button>
-    </div>
-  </header>
-
+<body class="p-studio">
+  <header class="top"><div class="w top__in">
+    <a class="logo" href="mitchbyte.html" aria-label="Mitich Studio, start of the page"><img src="assets/img/logo.png" alt="" width="40" height="40">Mitich Studio</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="#episodes">Episodes</a><a href="#characters">Characters</a><a href="#studio">Our work</a><a href="logic.html">Logic</a><a href="index.html">Systems AI</a><a href="#contact">Contact</a></nav>
+  </div></header>
   <main>
-    <!-- ============ HERO ============ -->
-    <section class="mb-hero">
-      <div class="mb-hero__bg" aria-hidden="true"></div>
-      <div class="mb-hero__stars" aria-hidden="true"></div>
-      <div class="mb-wrap mb-hero__in">
-        <p class="mb-chip"><span class="mb-live"></span> <span id="heroStatus">Series premiere · Episode 1</span></p>
-        <h1 class="mb-title" aria-label="Mitch Byte">
-          <span class="mb-title__a">MITCH</span>
-          <span class="mb-title__b">BYTE</span><span class="mb-cursor" aria-hidden="true"></span>
-        </h1>
-        <p class="mb-sub">••••••• S.C.I. MIAMI •••••••</p>
-        <p class="mb-lead">He hacked a satellite for better Wi-Fi.<br>Now a secret agency under the ocean wants him <b>on the team.</b></p>
+    <section class="hero"><video data-bg src="assets/studio/hero.mp4" poster="assets/studio/hero.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="w hero__in"><h1><img class="mbt" src="assets/studio/mitchbyte.svg" alt="Mitch Byte"></h1>
+        <div><p class="lead">He hacked a satellite for better Wi-Fi. Now a secret agency under the ocean wants him on the team.</p><div class="btns"><a class="btn" href="https://www.youtube.com/@mitichstudio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>Watch on YouTube</a><a class="btn btn--line" href="#trailer">Trailer</a></div></div></div></section>
 
-        <div class="mb-count" id="countdown" aria-live="polite">
-          <div class="mb-count__label" id="countLabel">Episode 1 “Subscribe or Die” premieres in</div>
-          <div class="mb-count__boxes" id="countBoxes">
-            <div><b id="cd-d">0</b><small>days</small></div>
-            <div><b id="cd-h">00</b><small>hours</small></div>
-            <div><b id="cd-m">00</b><small>min</small></div>
-            <div><b id="cd-s">00</b><small>sec</small></div>
-          </div>
-          <div class="mb-count__local" id="localTime">December 12, 2026 · 20:00 CET</div>
-        </div>
+    <section class="sec" id="trailer"><div class="w story"><div class="r"><h2>The world's least qualified secret agent.</h2><p class="lead">Mitch streams video games to three viewers in Miami. Then he borrows a little signal from a satellite and walks straight into the systems of S.C.I.</p><p class="lead">Instead of prison, he gets a badge. Now he chases NULL, who is stealing the seven Root Keys that control the internet.</p></div>
+      <video class="r" src="assets/studio/trailer.mp4" poster="assets/studio/trailer.jpg" controls playsinline preload="none" aria-label="Belgrade Offline, action trailer"></video></div></section>
 
-        <div class="mb-cta">
-          <a class="mb-btn mb-btn--yt" href="https://www.youtube.com/results?search_query=Mitch+Byte+Mitich+Studio" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg>
-            <span id="ytLabel">Set a reminder on YouTube</span></a>
-          <a class="mb-btn mb-btn--ghost" href="#trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Watch the trailer</a>
-        </div>
-      </div>
-      <img class="mb-hero__cast" src="assets/mitchbyte/cast-wide.jpg" alt="The cast of Mitch Byte: Pixel, Director Cruz, Ortiz, Mitch, Rex and Volkov in front of the Miami skyline at night, with Null watching from a screen">
-    </section>
+    <section id="episodes" style="padding-bottom:var(--gap)"><div class="w"><div class="hd r" style="margin-bottom:44px"><h2>Season 1</h2><p class="lead">Miami, the Bahamas, Tokyo, Paris, Dubai, Belgrade. Every episode moves one big story.</p></div></div>
+      <div class="rail" tabindex="0" aria-label="Episodes"><a class="ep" href="https://www.youtube.com/@mitichstudio/videos" target="_blank" rel="noopener"><figure><img src="assets/mitchbyte/ep1.jpg" alt="" loading="lazy"></figure><h3><span>1</span>Subscribe or Die</h3><p>A stream, a borrowed satellite and a door kicked in at 3 AM. Mitch meets S.C.I., and NULL makes his first move.</p></a><a class="ep" href="https://www.youtube.com/@mitichstudio/videos" target="_blank" rel="noopener"><figure><img src="assets/mitchbyte/ep2-e34_phish.jpg" alt="" loading="lazy"></figure><h3><span>2</span>Mango Splash</h3><p>First week on the job: sandwich-stealing drones, a missing superyacht and an undercover gala in the Bahamas.</p></a><a class="ep" href="https://www.youtube.com/@mitichstudio/videos" target="_blank" rel="noopener"><figure><img src="assets/mitchbyte/ep3.jpg" alt="" loading="lazy"></figure><h3><span>3</span>Tokyo Lag</h3><p>The next key is somewhere in Tokyo. Bright streets, a rooftop chase and the Lag Lord.</p></a><a class="ep" href="https://www.youtube.com/@mitichstudio/videos" target="_blank" rel="noopener"><figure><img src="assets/mitchbyte/ep4.jpg" alt="" loading="lazy"></figure><h3><span>4</span>Paris Firewall</h3><p>A museum full of lasers and a plate that knows where every key is hidden.</p></a><a class="ep" href="https://www.youtube.com/@mitichstudio/videos" target="_blank" rel="noopener"><figure><img src="assets/mitchbyte/../studio/ep5.jpg" alt="" loading="lazy"></figure><h3><span>5</span>Influencer Island</h3><p>Forty million people watch him every day. Nobody has seen what is hidden inside his tower.</p></a><a class="ep" href="https://www.youtube.com/@mitichstudio/videos" target="_blank" rel="noopener"><figure><img src="assets/mitchbyte/../studio/ep6.jpg" alt="" loading="lazy"></figure><h3><span>6</span>Belgrade Offline</h3><p>Twenty thousand fans, one arena. The next morning, the whole city wakes up offline.</p></a></div>
+      <div class="w next r" style="margin-top:clamp(70px,9vw,130px)"><h2>Episode 7 is next.</h2><p class="date">Jan 4</p></div></section>
 
-    <!-- ============ TAPE ============ -->
-    <div class="mb-tape" aria-hidden="true">
-      <div class="mb-tape__track">
-        <span>S.C.I. · DO NOT CROSS</span><span>★ NEW ANIMATED SERIES</span><span>ONE CLICK AWAY FROM CHAOS</span><span>★ NEW EPISODES ON YOUTUBE</span>
-        <span>S.C.I. · DO NOT CROSS</span><span>★ NEW ANIMATED SERIES</span><span>ONE CLICK AWAY FROM CHAOS</span><span>★ NEW EPISODES ON YOUTUBE</span>
-      </div>
-    </div>
+    <section class="sec paper" id="characters"><div class="w"><h2 class="r" style="margin-bottom:50px">Meet the team, and the one they hunt.</h2>
+      <div class="cast"><button class="ag" type="button" aria-pressed="true" aria-label="Mitch Byte" data-n="Mitch Byte" data-t="Streamer and S.C.I. agent. Can break into any system, except his own fridge before midnight."><img src="assets/mitchbyte/mitch.jpg" alt="" loading="lazy"></button><button class="ag" type="button" aria-pressed="false" aria-label="Rex Hammond" data-n="Rex Hammond" data-t="Old-school field agent. Does not trust computers, kids or Wi-Fi. Says “not bad” once a decade."><img src="assets/mitchbyte/rex.jpg" alt="" loading="lazy"></button><button class="ag" type="button" aria-pressed="false" aria-label="Director Cruz" data-n="Director Cruz" data-t="Head of S.C.I. Calm, sharp and three moves ahead. She gave Mitch a badge instead of a cell."><img src="assets/mitchbyte/cruz.jpg" alt="" loading="lazy"></button><button class="ag" type="button" aria-pressed="false" aria-label="Pixel" data-n="Pixel" data-t="Builds the gadgets, fixes the gadgets, and yells at people who touch the red button."><img src="assets/mitchbyte/pixel.jpg" alt="" loading="lazy"></button><button class="ag" type="button" aria-pressed="false" aria-label="Dana “Hurricane” Ortiz" data-n="Dana “Hurricane” Ortiz" data-t="Fast, loud and the first one through every door. The nickname is not a joke."><img src="assets/mitchbyte/ortiz.jpg" alt="" loading="lazy"></button><button class="ag" type="button" aria-pressed="false" aria-label="Boris Volkov" data-n="Boris Volkov" data-t="Big, quiet and very polite. Has jumped into a lake full of crocodiles. Still nervous about sharks."><img src="assets/mitchbyte/volkov.jpg" alt="" loading="lazy"></button><button class="ag" type="button" aria-pressed="false" aria-label="Null" data-n="Null" data-t="The most dangerous hacker in the world. Nobody has seen his face, and he is watching Mitch."><img src="assets/mitchbyte/null.jpg" alt="" loading="lazy"></button></div>
+      <div class="bio" aria-live="polite"><h3>Mitch Byte</h3><p>Streamer and S.C.I. agent. Can break into any system, except his own fridge before midnight.</p></div></div></section>
 
-    <!-- ============ STORY + TRAILER ============ -->
-    <section class="mb-sec" id="trailer">
-      <div class="mb-wrap mb-story">
-        <div class="mb-story__text">
-          <p class="mb-eyebrow">The story</p>
-          <h2>Meet the world's <span class="mb-hl">least qualified</span> secret agent.</h2>
-          <p>Mitch Byte is 17, lives in Miami and streams video games to three viewers. Then he borrows a tiny bit of signal from a satellite… and accidentally walks straight into the systems of <b>S.C.I.</b> – a secret cyber agency hidden under the ocean.</p>
-          <p>Instead of prison, he gets a badge. Now he chases <b>NULL</b>, the most dangerous hacker in the world, who is stealing the seven Root Keys that control the internet.</p>
-          <ul class="mb-facts">
-            <li><b>Spy comedy</b><span>Real missions, real danger, a lot of jokes</span></li>
-            <li><b>Around the world</b><span>Miami, the Bahamas, Tokyo, Paris – and much more</span></li>
-            <li><b>One big story</b><span>Every episode moves the season forward</span></li>
-          </ul>
-        </div>
-        <div class="mb-tv">
-          <div class="mb-tv__ant" aria-hidden="true"><i></i><i></i></div>
-          <div class="mb-tv__screen">
-            <video id="trailerVideo" src="assets/mitchbyte/trailer.mp4" poster="assets/mitchbyte/trailer-poster.jpg" controls playsinline preload="none" aria-label="Mitch Byte official trailer"></video>
-          </div>
-          <div class="mb-tv__bar"><span>OFFICIAL TRAILER</span><span class="mb-tv__dots"><i></i><i></i><i></i></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ EPISODES ============ -->
-    <section class="mb-sec mb-sec--alt" id="episodes">
-      <div class="mb-wrap">
-        <div class="mb-head">
-          <p class="mb-eyebrow">Season 1</p>
-          <h2>Episodes</h2>
-          <p class="mb-head__lead">New episodes – only on YouTube.</p>
-        </div>
-        <div class="mb-eps">
-          <article class="mb-ep" data-date="2026-12-12T20:00:00+01:00">
-            <div class="mb-ep__img"><img src="assets/mitchbyte/ep1.jpg" alt="Episode 1 thumbnail: Subscribe or Die" loading="lazy"><span class="mb-ep__n">EP 1</span></div>
-            <div class="mb-ep__body">
-              <span class="mb-ep__status">Dec 12</span>
-              <h3>Subscribe or Die</h3>
-              <p>A stream, a borrowed satellite and a door kicked in at 3 AM. Mitch meets S.C.I. – and NULL makes his first move.</p>
-              <a class="mb-link" href="https://www.youtube.com/results?search_query=Mitch+Byte+Subscribe+or+Die" target="_blank" rel="noopener">Watch on YouTube →</a>
-            </div>
-          </article>
-          <article class="mb-ep" data-date="2026-12-13T20:00:00+01:00">
-            <div class="mb-ep__img"><img src="assets/mitchbyte/ep2-e34_phish.jpg" alt="Episode 2 still: the Golden Hook gala on a superyacht" loading="lazy"><span class="mb-ep__n">EP 2</span></div>
-            <div class="mb-ep__body">
-              <span class="mb-ep__status">Dec 13</span>
-              <h3>Mango Splash</h3>
-              <p>First week on the job: sandwich-stealing drones, a missing superyacht and an undercover gala in the Bahamas. Which fork do you use?</p>
-              <div class="mb-ep__strip">
-                <img src="assets/mitchbyte/ep2-e01_beach.jpg" alt="Episode 2 still: drones over South Beach" loading="lazy">
-                <img src="assets/mitchbyte/ep2-e29_nassau.jpg" alt="Episode 2 still: the team lands in Nassau" loading="lazy">
-                <img src="assets/mitchbyte/ep2-e49_chase.jpg" alt="Episode 2 still: a speedboat chase at night" loading="lazy">
-              </div>
-              <a class="mb-link" href="https://www.youtube.com/results?search_query=Mitch+Byte+Mango+Splash" target="_blank" rel="noopener">Watch on YouTube →</a>
-            </div>
-          </article>
-          <article class="mb-ep" data-date="2026-12-19T20:00:00+01:00">
-            <div class="mb-ep__img"><img src="assets/mitchbyte/ep3.jpg" alt="Episode 3 thumbnail: Tokyo Lag" loading="lazy"><span class="mb-ep__n">EP 3</span></div>
-            <div class="mb-ep__body">
-              <span class="mb-ep__status">Dec 19</span>
-              <h3>Tokyo Lag</h3>
-              <p>The next key is somewhere in Tokyo. Neon streets, a rooftop chase and the Lag Lord – and NULL is one step ahead.</p>
-              <a class="mb-link" href="https://www.youtube.com/results?search_query=Mitch+Byte+Tokyo+Lag" target="_blank" rel="noopener">Watch on YouTube →</a>
-            </div>
-          </article>
-          <article class="mb-ep" data-date="2026-12-24T20:00:00+01:00">
-            <div class="mb-ep__img"><img src="assets/mitchbyte/ep4.jpg" alt="Episode 4 thumbnail: Paris Firewall" loading="lazy"><span class="mb-ep__n">EP 4</span></div>
-            <div class="mb-ep__body">
-              <span class="mb-ep__status">Dec 24</span>
-              <h3>Paris Firewall</h3>
-              <p>Next stop: Paris. A museum full of lasers and a plate that knows where every key is hidden. Whatever you do, don't touch the laser.</p>
-              <a class="mb-link" href="https://www.youtube.com/results?search_query=Mitch+Byte+Paris+Firewall" target="_blank" rel="noopener">Watch on YouTube →</a>
-            </div>
-          </article>
-          <article class="mb-ep mb-ep--locked" data-date="2026-12-25T21:00:00+01:00">
-            <div class="mb-ep__img mb-ep__img--locked">
-              <div class="mb-classified"><span>CLASSIFIED</span><small>S.C.I. clearance required</small></div>
-              <span class="mb-ep__n">EP 5</span>
-            </div>
-            <div class="mb-ep__body">
-              <span class="mb-ep__status">Dec 25</span>
-              <h3>Influencer Island</h3>
-              <p>Sun, sand and a million followers. Mitch lands in Dubai, and somebody there ██████ ████ ███████.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CHARACTERS ============ -->
-    <section class="mb-sec" id="characters">
-      <div class="mb-wrap">
-        <div class="mb-head">
-          <p class="mb-eyebrow">The team</p>
-          <h2>Characters</h2>
-          <p class="mb-head__lead">Tap a card to open the agent file.</p>
-        </div>
-        <div class="mb-cast">
-          <button class="mb-card" style="--c:#2ec4e6" type="button">
-            <span class="mb-card__in">
-              <span class="mb-card__front"><img src="assets/mitchbyte/mitch.jpg" alt="Mitch Byte" loading="lazy"></span>
-              <span class="mb-card__back"><b>MITCH BYTE</b><em>Streamer · S.C.I. Agent</em>17. Gamer, hacker, professional overthinker. Can break into any system – except his own fridge before midnight.<small>Skill: hacking · Weakness: rules</small></span>
-            </span>
-          </button>
-          <button class="mb-card" style="--c:#c8323c" type="button">
-            <span class="mb-card__in">
-              <span class="mb-card__front"><img src="assets/mitchbyte/rex.jpg" alt="Rex Hammond" loading="lazy"></span>
-              <span class="mb-card__back"><b>REX HAMMOND</b><em>Leader · Riptide Squad</em>Old-school field agent. Doesn't trust computers, kids or Wi-Fi. Says "not bad" once a decade.<small>Skill: everything physical · Weakness: passwords</small></span>
-            </span>
-          </button>
-          <button class="mb-card" style="--c:#7b5cff" type="button">
-            <span class="mb-card__in">
-              <span class="mb-card__front"><img src="assets/mitchbyte/cruz.jpg" alt="Director Cruz" loading="lazy"></span>
-              <span class="mb-card__back"><b>DIRECTOR CRUZ</b><em>Head of S.C.I.</em>Calm, sharp and always three moves ahead. She gave Mitch a badge instead of a cell. She's still deciding if that was smart.<small>Skill: strategy · Weakness: none known</small></span>
-            </span>
-          </button>
-          <button class="mb-card" style="--c:#f2c230" type="button">
-            <span class="mb-card__in">
-              <span class="mb-card__front"><img src="assets/mitchbyte/pixel.jpg" alt="Pixel" loading="lazy"></span>
-              <span class="mb-card__back"><b>PIXEL</b><em>Gadget Lab</em>Builds the gadgets, fixes the gadgets, yells at people who touch the red button. Everyone touches the red button.<small>Skill: inventions · Weakness: red buttons</small></span>
-            </span>
-          </button>
-          <button class="mb-card" style="--c:#ff8a3a" type="button">
-            <span class="mb-card__in">
-              <span class="mb-card__front"><img src="assets/mitchbyte/ortiz.jpg" alt="Dana Ortiz" loading="lazy"></span>
-              <span class="mb-card__back"><b>DANA "HURRICANE" ORTIZ</b><em>Riptide Squad</em>Fast, loud and the first one through every door. Her nickname is not a joke.<small>Skill: breaching · Weakness: waiting</small></span>
-            </span>
-          </button>
-          <button class="mb-card" style="--c:#3fbf6a" type="button">
-            <span class="mb-card__in">
-              <span class="mb-card__front"><img src="assets/mitchbyte/volkov.jpg" alt="Boris Volkov" loading="lazy"></span>
-              <span class="mb-card__back"><b>BORIS VOLKOV</b><em>Riptide Squad</em>Big, quiet and very polite. Has jumped into a lake full of crocodiles. Still nervous about sharks.<small>Skill: heavy lifting · Weakness: sharks</small></span>
-            </span>
-          </button>
-          <button class="mb-card mb-card--null" style="--c:#ff3b4f" type="button">
-            <span class="mb-card__in">
-              <span class="mb-card__front"><img src="assets/mitchbyte/null.jpg" alt="Null" loading="lazy"></span>
-              <span class="mb-card__back"><b>NULL</b><em>Identity unknown</em>The most dangerous hacker in the world. Nobody has seen his face. He signs his work with a zero – and he is watching Mitch.<small>Threat level: ██████</small></span>
-            </span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ S.C.I. FILES ============ -->
-    <section class="mb-sec mb-sec--alt" id="files">
-      <div class="mb-wrap mb-files">
-        <div class="mb-files__text">
-          <p class="mb-eyebrow">S.C.I. Files</p>
-          <h2>The seven <span class="mb-hl mb-hl--cyan">Root Keys</span></h2>
-          <p>Seven hidden keys control the whole internet. Whoever holds all seven can switch the world off – or own it. S.C.I. is protecting them. NULL is collecting them.</p>
-          <p class="mb-muted">The tracker below unlocks after Episode 1. Spoilers inside!</p>
-        </div>
-        <div class="mb-term" id="term">
-          <div class="mb-term__bar"><i></i><i></i><i></i><span>sci://reef/rootkeys</span></div>
-          <pre class="mb-term__out" id="termOut" aria-live="polite"></pre>
-          <div class="mb-keys" id="keys" aria-label="Root Key tracker">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <button class="mb-btn mb-btn--small" id="decrypt" type="button">Decrypt (spoiler)</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ JOIN ============ -->
-    <section class="mb-sec mb-join">
-      <div class="mb-wrap mb-join__in">
-        <img src="assets/mitchbyte/poster.jpg" alt="Mitch Byte premiere poster" class="mb-join__poster" loading="lazy">
-        <div>
-          <p class="mb-eyebrow">Don't miss a mission</p>
-          <h2>Join the <span class="mb-hl">S.C.I.</span><br>(it's just a subscribe button)</h2>
-          <p>New episodes on YouTube. Turn on the bell so NULL doesn't get there first.</p>
-          <div class="mb-cta">
-            <a class="mb-btn mb-btn--yt" href="https://www.youtube.com/results?search_query=Mitch+Byte+Mitich+Studio" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg>
-              Subscribe on YouTube</a>
-            <a class="mb-btn mb-btn--ghost" href="https://www.instagram.com/mitichstudio/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
-              @mitichstudio</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- ============ THE STUDIO ============ -->
-    <section class="mb-sec mb-sec--alt" id="studio">
-      <div class="mb-wrap">
-        <div class="mb-head">
-          <img src="assets/img/logo.png" alt="Mitich Studio logo" class="st-logo" width="112" height="112" loading="lazy">
-          <h2>Made by <span class="mb-hl mb-hl--cyan">Mitich Studio</span></h2>
-          <p class="mb-head__lead">An independent studio for animation and video. Everything is made from scratch, and the same hands that draw Mitch can make your channel look great.</p>
-        </div>
-        <div class="st-work">
-          <button class="st-tile st-tile--big" type="button" data-video="assets/video/intro.mp4" data-title="Custom 3D intro"><video src="assets/video/intro.mp4" poster="assets/img/intro-poster.jpg" muted loop playsinline preload="none"></video><i class="st-play" aria-hidden="true"></i><span><b>Custom 3D intro</b><small>Logo reveal, original music</small></span></button>
-          <button class="st-tile " type="button" data-image="assets/img/studio-banner.jpg" data-title="YouTube channel banner"><img src="assets/img/studio-banner.jpg" alt="Mitich Studio YouTube banner" loading="lazy"><span><b>Channel banner</b><small>Safe on every device</small></span></button>
-          <button class="st-tile " type="button" data-image="assets/mitchbyte/ep4.jpg" data-title="Thumbnail"><img src="assets/mitchbyte/ep4.jpg" alt="Paris Firewall thumbnail" loading="lazy"><span><b>Thumbnails</b><small>Readable on any phone</small></span></button>
-        </div>
-        <ul class="st-serv">
-          <li><b>Custom 3D intros</b>A short logo reveal with its own music and sound.</li>
-          <li><b>Video editing</b>Cuts, zooms, subtitles, music and color.</li>
-          <li><b>Logos and banners</b>Logo, banner, profile picture and watermark.</li>
-          <li><b>Thumbnails</b>Bold and readable, even on the smallest screen.</li>
-          <li><b>Motion graphics</b>Titles, lower thirds and end screens.</li>
-          <li><b>Shorts and Reels</b>Vertical edits with captions, ready to post.</li>
-        </ul>
-        <ol class="st-steps">
-          <li><b>Tell me your idea</b>Send an email with your channel and what you need.</li>
-          <li><b>We make a plan</b>Style, colors and details, agreed before the work starts.</li>
-          <li><b>I make it from scratch</b>Original design, animation and music.</li>
-          <li><b>You upload it</b>Final files for YouTube, Instagram or TikTok.</li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="mb-sec" id="contact">
-      <div class="mb-wrap st-contact">
-        <div>
-          <h2>Need an intro, an edit or a <span class="mb-hl">whole new look?</span></h2>
-          <p>Write what you need in a few lines. Every project is quoted individually.</p>
-          <p><a class="st-mail" href="mailto:mitichstudio@gmail.com">mitichstudio@gmail.com</a></p>
-        </div>
-        <form class="st-form" id="studioForm" novalidate>
-          <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Alex"></label>
-          <label>Your channel<input name="channel" type="text" placeholder="youtube.com/@yourchannel"></label>
-          <label>What do you need?
-            <select name="service"><option>Custom 3D intro</option><option>Video editing</option><option>Logo & banner</option><option>Thumbnails</option><option>Motion graphics</option><option>Shorts & Reels</option><option>Something else</option></select>
-          </label>
-          <label>Message<textarea name="message" rows="4" required placeholder="A few lines about your idea…"></textarea></label>
-          <button class="mb-btn" type="submit">Send email</button>
-          <p class="st-hint" id="studioHint" role="status">Opens your email app with the message ready to send.</p>
-        </form>
-      </div>
-    </section>
+    <section class="sec" id="studio"><div class="w"><div class="hd r"><h2>The same hands can make your channel.</h2><p class="lead">Mitich Studio is an independent studio for animation and video. Every design, scene and edit is original.</p></div>
+      <figure class="r"><button type="button" style="display:block;width:100%" data-image="assets/studio/danube.jpg" aria-label="Open the picture"><img src="assets/studio/danube.jpg" alt="Thumbnail for episode 6: Chase on the Danube" width="1600" height="900" style="border-radius:18px;width:100%" loading="lazy"></button></figure>
+      <ul class="make r"><li><h3>Custom 3D intros</h3><p>A short logo reveal with its own music and sound.</p></li><li><h3>Video editing</h3><p>Cuts, zooms, subtitles, music and color.</p></li><li><h3>Logos and banners</h3><p>Logo, banner, profile picture and watermark.</p></li><li><h3>Thumbnails</h3><p>Bold and readable, even on the smallest screen.</p></li><li><h3>Motion graphics</h3><p>Titles, lower thirds and end screens.</p></li><li><h3>Shorts and Reels</h3><p>Vertical edits with captions, ready to post.</p></li></ul></div></section>
+    <section class="sec paper" id="contact"><div class="w talk">
+      <div class="r"><h2>Need something made?</h2><p class="lead">Write what you need in a few lines. Style, colors and price are agreed before the work starts.</p><a class="mail" href="mailto:mitichstudio@gmail.com">mitichstudio@gmail.com</a><div class="btns" style="margin-top:26px"><button class="btn btn--line" id="copy" type="button">Copy the address</button></div><p class="soc"><a class="tl" href="https://www.instagram.com/mitichstudio/" target="_blank" rel="noopener">@mitichstudio</a><a class="tl" href="https://www.youtube.com/@mitichstudio" target="_blank" rel="noopener">YouTube</a></p></div>
+      <form class="r" novalidate>
+        <label>Your name<input name="name" autocomplete="name" placeholder="Alex"></label>
+        <label>What is it about?<select name="about"><option>Custom 3D intro</option><option>Video editing</option><option>Logo and banner</option><option>Thumbnails</option><option>Motion graphics</option><option>Shorts and Reels</option><option>Something else</option></select></label>
+        <label>Your channel<input name="extra" placeholder="youtube.com/@yourchannel"></label>
+        <label>Message<textarea name="message" rows="5" placeholder="A few lines about your idea"></textarea></label>
+        <button class="btn" type="submit">Write the e-mail</button><p class="hint" role="status">Opens your e-mail app with everything filled in.</p>
+      </form>
+    </div></section>
   </main>
-
-  <!-- ============ MITICH SYSTEMS AI – the brain above both branches ============ -->
-  <section class="sys" id="system" aria-label="Mitich Systems AI">
-    <div class="sys__in">
-      <h2>One brain. Two branches.</h2>
-      <p>Mitich Systems AI is the main project. Mitich Studio and Mitich Logic both grow out of it.</p>
-      <div class="sys__brain" data-brain><canvas role="img" aria-label="A slowly turning 3D brain with the name Mitich Systems AI inside it"></canvas><span class="sys__name" aria-hidden="true">MITICH SYSTEMS AI</span></div>
-      <svg class="sys__lines" viewBox="0 0 760 74" aria-hidden="true" preserveAspectRatio="none"><path d="M372 0C372 46 170 20 170 74" stroke="#ff9a3c"/><path d="M388 0C388 46 590 20 590 74" stroke="#3dffa2"/><path class="run" d="M372 0C372 46 170 20 170 74" stroke="#ffb46a"/><path class="run" d="M388 0C388 46 590 20 590 74" stroke="#8dffc9"/></svg>
-      <div class="sys__two">
-        <a class="sys__b" style="--b:#ff9a3c" href="mitchbyte.html"><img src="assets/img/logo.png" alt="" width="64" height="64" loading="lazy"><span><b>Mitich Studio</b><small>Animation, cartoons and action. Home of Mitch Byte.</small><em>Open the studio page →</em></span></a>
-        <a class="sys__b" style="--b:#3dffa2" href="index.html"><img src="assets/logic/logo.png" alt="" width="64" height="64" loading="lazy"><span><b>Mitich Logic</b><small>Programming, editing and AI, taught from zero.</small><em>Open the tutorials →</em></span></a>
-      </div>
+  <footer class="foot"><div class="w">
+    <div class="foot__in">
+      <div><a class="logo" href="index.html"><img src="assets/img/logo.png" alt="" width="40" height="40" loading="lazy">Mitich Systems AI</a><p>Films, lessons and games. One project with two branches.</p></div>
+      <div><b>Pages</b><ul><li><a href="index.html">Home</a></li><li><a href="mitchbyte.html">Mitich Studio</a></li><li><a href="logic.html">Mitich Logic</a></li><li><a href="fix-pip/index.html">Fix Pip</a></li></ul></div>
+      <div><b>YouTube</b><ul><li><a href="https://www.youtube.com/@mitichstudio" target="_blank" rel="noopener">Mitich Studio</a></li><li><a href="https://www.youtube.com/@mitichlogic" target="_blank" rel="noopener">Mitich Logic</a></li></ul></div>
+      <div><b>Instagram</b><ul><li><a href="https://www.instagram.com/mitichstudio/" target="_blank" rel="noopener">@mitichstudio</a></li><li><a href="https://www.instagram.com/mitichlogic/" target="_blank" rel="noopener">@mitichlogic</a></li></ul></div>
     </div>
-  </section>
-
-  <dialog class="st-view" id="stView" aria-label="Media viewer"><button type="button" aria-label="Close">×</button><div></div></dialog>
-
-  <footer class="mb-foot">
-    <div class="mb-wrap mb-foot__in">
-      <a href="#studio" class="mb-foot__studio"><img src="assets/img/logo.png" alt="" width="32" height="32"> A <b>MITICH STUDIO</b> production</a>
-      <p>© <span id="year">2026</span> Mitich Studio · Mitch Byte is an original animated series. All characters are fictional.</p>
-      <a href="#top" class="mb-link">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <script src="brain.js?v=1"></script>
-  <script src="mitchbyte.js?v=3"></script>
+    <p class="end">© 2026 Mitich Systems AI. All characters are fictional.</p>
+  </div></footer>
+  <dialog aria-label="Viewer"><button type="button">Close</button><div></div></dialog>
+  <script src="site.js?v=1"></script>
 </body>
 </html>
