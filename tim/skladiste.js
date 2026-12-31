@@ -37,7 +37,9 @@
       menjaj: async (t, id, d, k = "id") => jedan(await rest(`${t}?${k}=eq.${encodeURIComponent(id)}`, { m: "PATCH", telo: d, zag: V })),
       upisi: async (t, d) => jedan(await rest(t, { m: "POST", telo: d, zag: { Prefer: "return=representation,resolution=merge-duplicates" } })),
       brisi: async (t, id) => jedan(await rest(`${t}?id=eq.${encodeURIComponent(id)}`, { m: "DELETE", zag: V })),
-      stanjeZadatka: (id, stanje) => rest("rpc/promeni_zadatak", { m: "POST", telo: { p_id: id, p_stanje: stanje } })
+      stanjeZadatka: (id, stanje) => rest("rpc/promeni_zadatak", { m: "POST", telo: { p_id: id, p_stanje: stanje } }),
+      stanjeReci: () => rest("rpc/stanje_reci", { m: "POST", telo: {} }),
+      upisiRec: r => rest("rpc/upisi_rec", { m: "POST", telo: { p_rec: r } })
     };
   }
 
@@ -63,7 +65,8 @@
       async upisi(t, d) { const i = D[t].findIndex(r => r.zaposleni_id === d.zaposleni_id); i < 0 ? D[t].push(d) : D[t][i] = d; return d; },
       async brisi(t, id) { nadji(t, id); D[t] = D[t].filter(r => r.id !== id);
         if (t === "zaposleni") { for (const k of ["zaposleni_privatno", "zadaci", "odsustva"]) D[k] = D[k].filter(r => r.zaposleni_id !== id); D.nalozi.forEach(r => { if (r.zaposleni_id === id) r.zaposleni_id = null; }); } },
-      async stanjeZadatka(id, stanje) { nadji("zadaci", id).stanje = stanje; }
+      async stanjeZadatka(id, stanje) { nadji("zadaci", id).stanje = stanje; },
+      async stanjeReci() { return "otkljucano"; }
     };
   }
   window.SKLADISTE = P.url && P.kljuc ? Baza() : Proba();

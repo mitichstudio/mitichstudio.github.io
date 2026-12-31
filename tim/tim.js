@@ -23,10 +23,11 @@
   const st = (s, c = boja(s)) => el("span", { class: "st " + c }, s);
   const stavka = (n, o, ...d) => el("li", {}, el("div", { class: "t" }, el("b", {}, n), el("span", {}, o)), el("div", { class: "akc" }, d));
   const lista = (x, prazno) => x.length ? el("ul", { class: "lista" }, x) : el("p", { class: "prazno" }, prazno);
-  const glava = (t, d) => el("div", { class: "red" }, el("h1", {}, t), d);
+  const glava = (t, k, o, d) => [el("div", { class: "baner b-" + k }, el("div", {}, el("h1", {}, t), el("p", {}, o))), d && el("div", { class: "pod" }, d)];
   async function radi(f, ok) { try { await f(); await ucitaj(); if (ok) javi(ok); return true; } catch (e) { javi(e.message); if (!S.prijavljen()) kreni(); return false; } }
 
   async function ucitaj() {
+    if (vl()) { const r = await S.stanjeReci(); if (r !== "otkljucano") { D = {}; document.querySelectorAll("dialog").forEach(d => d.close()); return tajnaRec(r === "nema"); } }
     const t = ["zaposleni", "zadaci", "odsustva", ...(vl() ? ["zaposleni_privatno", "nalozi"] : [])], r = await Promise.all(t.map(x => S.sve(x)));
     D = { zaposleni_privatno: [], nalozi: [] }; t.forEach((x, i) => D[x] = r[i]);
     D.zaposleni.sort((a, b) => a.ime.localeCompare(b.ime, "sr")); D.zadaci.sort((a, b) => (a.stanje === "Gotovo") - (b.stanje === "Gotovo") || (a.rok || "9").localeCompare(b.rok || "9")); D.odsustva.sort((a, b) => b.od.localeCompare(a.od));
@@ -82,13 +83,13 @@
     Pregled() {
       const x = [...D.nalozi.filter(n => !n.aktivan).map(redPristupa), ...D.odsustva.filter(o => o.stanje === "Čeka").map(redOdsustva), ...D.zadaci.filter(kasni).map(redZadatka),
         ...D.zaposleni.filter(z => z.status !== "Otišao" && fali(z.id)).map(z => stavka(z.ime, `Papiri: još ${fali(z.id)} od ${Object.keys(PAPIRI).length}`, dugme("Otvori", () => urediZaposlenog(z))))];
-      return [glava("Čeka tebe"), lista(x, "Ništa ne čeka. Sve je sređeno.")];
+      return [glava("Pregled", "radionica", "Ovde je sve što čeka tebe."), lista(x, "Ništa ne čeka. Sve je sređeno.")];
     },
-    Zaposleni() { return [glava("Zaposleni", dugme("Dodaj zaposlenog", () => urediZaposlenog(), "gl")), lista(D.zaposleni.map(z => stavka(z.ime, [z.uloga, z.grana, z.vrsta].filter(Boolean).join(", "), st(z.status), dugme("Otvori", () => urediZaposlenog(z)))), "Još nema nikoga. Dodaj prvog zaposlenog.")]; },
-    Zadaci() { return [glava("Zadaci", vl() && D.zaposleni.length > 0 && dugme("Dodaj zadatak", () => urediZadatak(), "gl")), lista(D.zadaci.map(redZadatka), vl() ? "Još nema zadataka." : "Trenutno nemaš zadataka.")]; },
-    Odsustva() { return [glava("Odsustva", (!vl() || D.zaposleni.length > 0) && dugme(vl() ? "Upiši odsustvo" : "Traži slobodno", traziOdsustvo, "gl")), lista(D.odsustva.map(redOdsustva), "Još nema odsustava.")]; },
-    Pristup() { return [glava("Ko ima pristup"), el("p", {}, "Zaposleni sam napravi nalog i dobije kod. Odobri ga tek kad ti lično kaže isti kod koji piše ovde."), lista(D.nalozi.map(redPristupa), "Nema naloga.")]; },
-    "Moji podaci"() { const z = D.zaposleni[0]; return [glava("Moji podaci"), z ? el("ul", { class: "lista" }, [["Ime i prezime", z.ime], ["Uloga", z.uloga], ["Grana", z.grana], ["Vrsta saradnje", z.vrsta], ["Počinje", datum(z.pocetak)], ["E-pošta", z.email], ["Telefon", z.telefon]].map(([a, b]) => stavka(a, b || "Nije upisano"))) : el("p", { class: "prazno" }, "Tvoji podaci još nisu upisani."), el("p", {}, "Ako nešto nije tačno, javi vlasniku.")]; }
+    Zaposleni() { return [glava("Zaposleni", "studio", "Ko je u timu.", dugme("Dodaj zaposlenog", () => urediZaposlenog(), "gl")), lista(D.zaposleni.map(z => stavka(z.ime, [z.uloga, z.grana, z.vrsta].filter(Boolean).join(", "), st(z.status), dugme("Otvori", () => urediZaposlenog(z)))), "Još nema nikoga. Dodaj prvog zaposlenog.")]; },
+    Zadaci() { return [glava("Zadaci", "tastatura", "Šta se radi i do kada.", vl() && D.zaposleni.length > 0 && dugme("Dodaj zadatak", () => urediZadatak(), "gl")), lista(D.zadaci.map(redZadatka), vl() ? "Još nema zadataka." : "Trenutno nemaš zadataka.")]; },
+    Odsustva() { return [glava("Odsustva", "izlog", "Ko je slobodan i kada.", (!vl() || D.zaposleni.length > 0) && dugme(vl() ? "Upiši odsustvo" : "Traži slobodno", traziOdsustvo, "gl")), lista(D.odsustva.map(redOdsustva), "Još nema odsustava.")]; },
+    Pristup() { return [glava("Pristup", "vrata", "Ko sme da uđe u aplikaciju."), el("p", {}, "Zaposleni sam napravi nalog i dobije kod. Odobri ga tek kad ti lično kaže isti kod koji piše ovde."), lista(D.nalozi.map(redPristupa), "Nema naloga.")]; },
+    "Moji podaci"() { const z = D.zaposleni[0]; return [glava("Moji podaci", "studio", "Šta piše o tebi."), z ? el("ul", { class: "lista" }, [["Ime i prezime", z.ime], ["Uloga", z.uloga], ["Grana", z.grana], ["Vrsta saradnje", z.vrsta], ["Počinje", datum(z.pocetak)], ["E-pošta", z.email], ["Telefon", z.telefon]].map(([a, b]) => stavka(a, b || "Nije upisano"))) : el("p", { class: "prazno" }, "Tvoji podaci još nisu upisani."), el("p", {}, "Ako nešto nije tačno, javi vlasniku.")]; }
   };
   function crtaj() {
     const s = vl() ? ["Pregled", "Zaposleni", "Zadaci", "Odsustva", "Pristup"] : ["Zadaci", "Odsustva", "Moji podaci"]; if (!s.includes(str)) str = s[0];
@@ -99,16 +100,25 @@
 
   function ulaz(nov) {
     const e = el("input", { type: "email", required: true, autocomplete: "username" }), l = el("input", { type: "password", required: true, minlength: nov ? 12 : null, maxlength: 72, autocomplete: nov ? "new-password" : "current-password" }), g = el("p", { class: "gr", role: "alert", hidden: true }), b = el("button", { class: "gl" }, nov ? "Napravi nalog" : "Prijavi se");
-    app.replaceChildren(el("main", { class: "ulaz" }, el("h1", {}, "Mitich Tim"), el("form", { onsubmit: async x => { x.preventDefault(); b.disabled = true; g.hidden = true; try { await (nov ? S.nov : S.prijava)(e.value.trim(), l.value); await kreni(); } catch (r) { g.textContent = r.message; g.hidden = false; b.disabled = false; } } },
+    app.replaceChildren(el("main", { class: "ulaz" }, el("h1", { class: "baner b-radionica" }, "Mitich Tim"), el("form", { onsubmit: async x => { x.preventDefault(); b.disabled = true; g.hidden = true; try { await (nov ? S.nov : S.prijava)(e.value.trim(), l.value); await kreni(); } catch (r) { g.textContent = r.message; g.hidden = false; b.disabled = false; } } },
       polje("E-pošta", e), polje("Lozinka", l, "", nov && "Najmanje 12 znakova. Nemoj onu koju već koristiš negde."), g, b), dugme(nov ? "Već imam nalog" : "Nemam nalog", () => ulaz(!nov))));
   }
+  function tajnaRec(prva) {
+    const R = { pogresno: "Reč nije tačna.", stop: "Previše pokušaja. Sačekaj 15 minuta.", kratko: "Reč mora da ima bar 4 znaka." };
+    const pr = () => el("input", { type: "password", required: true, minlength: 4, maxlength: 60, autocomplete: "off" }), i = pr(), j = prva && pr(), g = el("p", { class: "gr", role: "alert", hidden: true }), b = el("button", { class: "gl" }, prva ? "Sačuvaj reč" : "Potvrdi");
+    app.replaceChildren(el("main", { class: "ulaz" }, el("h1", { class: "baner b-radionica" }, prva ? "Postavi tajnu reč" : "Tajna reč"), el("form", { onsubmit: async x => { x.preventDefault(); b.disabled = true; g.hidden = true;
+      try { if (j && i.value !== j.value) throw Error("Reči nisu iste."); const r = await S.upisiRec(i.value); if (r !== "ok") throw Error(R[r] || "Nije uspelo."); await kreni(); }
+      catch (e) { if (!S.prijavljen()) { ulaz(); return javi(e.message); } g.textContent = e.message; g.hidden = false; b.disabled = false; i.value = ""; if (j) j.value = ""; i.focus(); } } },
+      polje("Tvoja reč", i, "", prva && "Tražiće se posle lozinke, pri svakoj prijavi. Velika i mala slova nisu bitna."), j && polje("Ponovi reč", j), g, b), dugme("Odjavi se", async () => { await S.odjava(); kreni(); })));
+    i.focus();
+  }
   function ceka() {
-    app.replaceChildren(el("main", { class: "ulaz" }, el("h1", {}, "Čekaš odobrenje"), el("p", { class: "kod" }, kod(ja.id)), el("p", {}, "Lično reci ovaj kod vlasniku. Kad te odobri, klikni na Proveri."), el("div", { class: "akc" }, dugme("Proveri", () => kreni(true), "gl"), dugme("Odjavi se", async () => { await S.odjava(); kreni(); }))));
+    app.replaceChildren(el("main", { class: "ulaz" }, el("h1", { class: "baner b-radionica" }, "Čekaš odobrenje"), el("p", { class: "kod" }, kod(ja.id)), el("p", {}, "Lično reci ovaj kod vlasniku. Kad te odobri, klikni na Proveri."), el("div", { class: "akc" }, dugme("Proveri", () => kreni(true), "gl"), dugme("Odjavi se", async () => { await S.odjava(); kreni(); }))));
   }
   async function kreni(rucno) {
     if (!S.prijavljen()) return ulaz();
     try { ja = await S.ja(); if (!ja) throw Error("Nalog nije nađen."); if (!ja.aktivan) { ceka(); if (rucno) javi("Još nije odobreno."); return; } await ucitaj(); }
-    catch (e) { if (!S.prijavljen()) { ulaz(); return javi(e.message); } app.replaceChildren(el("main", { class: "ulaz" }, el("h1", {}, "Nije uspelo"), el("p", {}, e.message), el("div", { class: "akc" }, dugme("Probaj ponovo", () => kreni(), "gl"), !S.proba && dugme("Odjavi se", async () => { await S.odjava(); kreni(); })))); }
+    catch (e) { if (!S.prijavljen()) { ulaz(); return javi(e.message); } app.replaceChildren(el("main", { class: "ulaz" }, el("h1", { class: "baner b-radionica" }, "Nije uspelo"), el("p", {}, e.message), el("div", { class: "akc" }, dugme("Probaj ponovo", () => kreni(), "gl"), !S.proba && dugme("Odjavi se", async () => { await S.odjava(); kreni(); })))); }
   }
   kreni();
 })();
