@@ -52,14 +52,15 @@
       zaposleni_privatno: [{ zaposleni_id: "z1", beleska: "Izmišljena beleška. Vidi je samo vlasnik.", papiri: { ugovor: true, kopija: true, osiguranje: true, uloga: true } }, { zaposleni_id: "z2", beleska: "", papiri: { ugovor: true } }],
       nalozi: [{ id: "n0", email: "vlasnik@primer.rs", uloga: "vlasnik", aktivan: true, zaposleni_id: null }, { id: "n1", email: "scenarista@primer.rs", uloga: "zaposleni", aktivan: true, zaposleni_id: "z1" }, { id: "a7c41e90-0000", email: "montaza@primer.rs", uloga: "zaposleni", aktivan: false, zaposleni_id: null }],
       zadaci: [{ id: "d1", zaposleni_id: "z1", naslov: "Tri ideje za sledeću igricu", opis: "Svaka ideja u tri rečenice.", rok: dan(4), stanje: "Radim" }, { id: "d2", zaposleni_id: "z1", naslov: "Likovi za izabranu priču", opis: "", rok: dan(-2), stanje: "Novo" }],
-      odsustva: [{ id: "o1", zaposleni_id: "z1", od: dan(12), do_dana: dan(15), vrsta: "Odmor", stanje: "Čeka" }]
+      odsustva: [{ id: "o1", zaposleni_id: "z1", od: dan(12), do_dana: dan(15), vrsta: "Odmor", stanje: "Čeka" }],
+      kalendar: [["k1", "Primer: najava epizode", 1, "19:00", "Mitich Studio"], ["k2", "Primer: premijera epizode", 2, "21:00", "Mitich Studio"], ["k3", "Primer: snimanje tutorijala", 4, "", "Mitich Logic"], ["k4", "Primer: tutorijal izlazi", 8, "18:00", "Mitich Logic"], ["k5", "Primer: proba nove igrice", 11, "", "Mitich Play"], ["k6", "Primer: isečak za TikTok", 14, "19:00", "Mitich Studio"], ["k7", "Primer: sastanak celog tima", 17, "12:00", "Mitich Systems AI"], ["k8", "Primer: igrica izlazi", 24, "18:00", "Mitich Play"]].map(([id, naslov, d, vreme, grana]) => ({ id, naslov, datum: dan(d), vreme, grana, opis: "", veza: id === "k8" ? "k7" : null }))
     };
     const moj = r => r.zaposleni_id === "z1" || r.id === "z1";
     const nadji = (t, id, k = "id") => { const x = D[t].find(r => r[k] === id); if (!x) throw Error("Stavka više ne postoji."); return x; };
     return {
       proba: true, prijavljen: () => true, kao: () => kao, promeni: x => { kao = x; },
       async ja() { return kao === "vlasnik" ? D.nalozi[0] : D.nalozi[1]; },
-      async sve(t) { return structuredClone(kao === "vlasnik" ? D[t] : t === "zaposleni_privatno" || t === "nalozi" ? [] : D[t].filter(moj)); },
+      async sve(t) { return structuredClone(kao === "vlasnik" ? D[t] : t === "kalendar" ? D[t] : t === "zaposleni_privatno" || t === "nalozi" ? [] : D[t].filter(moj)); },
       async dodaj(t, d) { const x = { id: "x" + n++, ...(t === "odsustva" ? { stanje: "Čeka" } : t === "zadaci" ? { stanje: "Novo" } : {}), ...d }; D[t].push(x); return x; },
       async menjaj(t, id, d, k) { return Object.assign(nadji(t, id, k), d); },
       async upisi(t, d) { const i = D[t].findIndex(r => r.zaposleni_id === d.zaposleni_id); i < 0 ? D[t].push(d) : D[t][i] = d; return d; },

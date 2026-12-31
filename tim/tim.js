@@ -28,9 +28,10 @@
 
   async function ucitaj() {
     if (vl()) { const r = await S.stanjeReci(); if (r !== "otkljucano") { D = {}; document.querySelectorAll("dialog").forEach(d => d.close()); return tajnaRec(r === "nema"); } }
-    const t = ["zaposleni", "zadaci", "odsustva", ...(vl() ? ["zaposleni_privatno", "nalozi"] : [])], r = await Promise.all(t.map(x => S.sve(x)));
+    const t = ["zaposleni", "zadaci", "odsustva", "kalendar", ...(vl() ? ["zaposleni_privatno", "nalozi"] : [])], r = await Promise.all(t.map(x => S.sve(x)));
     D = { zaposleni_privatno: [], nalozi: [] }; t.forEach((x, i) => D[x] = r[i]);
     D.zaposleni.sort((a, b) => a.ime.localeCompare(b.ime, "sr")); D.zadaci.sort((a, b) => (a.stanje === "Gotovo") - (b.stanje === "Gotovo") || (a.rok || "9").localeCompare(b.rok || "9")); D.odsustva.sort((a, b) => b.od.localeCompare(a.od));
+    D.kalendar.sort((a, b) => (a.datum + (a.vreme || "")).localeCompare(b.datum + (b.vreme || "")));
     crtaj();
   }
 
@@ -67,6 +68,28 @@
       async () => { if (b.value < a.value) throw Error("Poslednji dan ne može da bude pre prvog."); await S.dodaj("odsustva", { zaposleni_id: vl() ? k.value : ja.zaposleni_id, od: a.value, do_dana: b.value, vrsta: v.value }); });
   }
 
+  const MES = ["Januar", "Februar", "Mart", "April", "Maj", "Jun", "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"], DAN = ["nedelja", "ponedeljak", "utorak", "sreda", "četvrtak", "petak", "subota"];
+  const K = { m: danas().slice(0, 7), dan: null, pogled: { u: .4, n: .3, zum: 1, kretanje: !matchMedia("(prefers-reduced-motion: reduce)").matches } };
+  try { const k = localStorage.getItem("mitich-tim-kretanje"); if (k) K.pogled.kretanje = k === "da"; } catch {}
+  const uDanu = d => DAN[new Date(d + "T12:00").getDay()];
+  function urediDogadjaj(z = {}) {
+    const f = { naslov: T(z.naslov, { required: true }), datum: T(z.datum, { type: "date", required: true }), vreme: T(z.vreme?.slice(0, 5), { type: "time" }), grana: izbor(GRANE, z.grana || GRANE[0]), veza: izbor([["", "Samo redom u svojoj grani"], ...D.kalendar.filter(x => x.id !== z.id).map(x => [x.id, `${datum(x.datum)} ${x.naslov}`])], z.veza || ""), opis: el("textarea", { maxlength: 2000, value: z.opis || "" }) };
+    dijalog(z.id ? "Izmeni događaj" : "Novi događaj", [polje("Šta se dešava", f.naslov, "ceo"), polje("Datum", f.datum), polje("Vreme", f.vreme), polje("Grana", f.grana), polje("Nastavlja se na", f.veza), polje("Opis", f.opis, "ceo", "Vide ga svi koji imaju pristup.")],
+      async () => { const d = {}; for (const k in f) d[k] = f[k].value.trim() || null; if (!d.naslov) throw Error("Upiši šta se dešava."); z.id ? await S.menjaj("kalendar", z.id, d) : await S.dodaj("kalendar", d); K.m = d.datum.slice(0, 7); K.dan = d.datum; },
+      z.id && [`Obrisati „${z.naslov}“ iz kalendara? To ne može da se vrati.`, () => S.brisi("kalendar", z.id)]);
+  }
+  function kalendar() {
+    const [g, m] = K.m.split("-").map(Number), x = D.kalendar.filter(e => e.datum.startsWith(K.m)), vidi = K.dan ? x.filter(e => e.datum === K.dan) : x, p = el("canvas", { role: "img", "aria-label": `${MES[m - 1]} ${g}, događaja: ${x.length}. Isti događaji su u spisku ispod.` });
+    const idi = k => { const d = new Date(g, m - 1 + k, 1); K.m = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; K.dan = null; crtaj(); };
+    const mz = MOZAK(p, { godina: g, mesec: m - 1, dogadjaji: x, danas: danas(), izabran: K.dan, pogled: K.pogled, klik: d => { const n = `${K.m}-${String(d).padStart(2, "0")}`; K.dan = K.dan === n ? null : n; crtaj(); } });
+    const mali = (t, o, f) => el("button", { type: "button", "aria-label": o, title: o, onclick: f }, t);
+    return [el("div", { class: "mozak" }, el("div", { class: "mvrh" }, el("h1", {}, `${MES[m - 1]} ${g}`), el("div", { class: "akc" }, mali("‹", "Prethodni mesec", () => idi(-1)), dugme("Danas", () => { K.m = danas().slice(0, 7); K.dan = danas(); crtaj(); }), mali("›", "Sledeći mesec", () => idi(1)), dugme(K.pogled.kretanje ? "Zaustavi" : "Pokreni", () => { K.pogled.kretanje = !K.pogled.kretanje; K.pogled.rastao = null; try { localStorage.setItem("mitich-tim-kretanje", K.pogled.kretanje ? "da" : "ne"); } catch {} crtaj(); }), mali("−", "Umanji", () => mz.zum(1 / 1.2)), mali("+", "Uvećaj", () => mz.zum(1.2)))), p,
+        el("div", { class: "mdno" }, el("ul", {}, GRANE.map((n, i) => el("li", { class: "g" + i }, n))))),
+      el("p", { class: "pom" }, "Prevuci da okreneš, dodirni dan da vidiš šta je tada."),
+      (vl() || K.dan) && el("div", { class: "pod akc" }, vl() && dugme(K.dan ? `Dodaj za ${datum(K.dan)}` : "Dodaj događaj", () => urediDogadjaj({ datum: K.dan || (K.m === danas().slice(0, 7) ? danas() : K.m + "-01") }), "gl"), K.dan && dugme("Ceo mesec", () => { K.dan = null; crtaj(); })),
+      lista(vidi.map(e => stavka(e.naslov, [`${uDanu(e.datum)}, ${datum(e.datum)}${e.vreme ? " u " + e.vreme.slice(0, 5) : ""}`, e.grana, e.opis].filter(Boolean).join(", "), vl() && dugme("Izmeni", () => urediDogadjaj(e)))), K.dan ? `Za ${uDanu(K.dan)}, ${datum(K.dan)} ništa nije upisano.` : "Ovog meseca još ništa nije upisano.")];
+  }
+
   const redOdsustva = o => stavka(ko(o.zaposleni_id), `${o.vrsta}, ${datum(o.od)} do ${datum(o.do_dana)}`, st(o.stanje),
     o.stanje === "Čeka" && (vl() ? [dugme("Odobri", () => radi(() => S.menjaj("odsustva", o.id, { stanje: "Odobreno" }), "Odobreno."), "gl"), dugme("Odbij", () => radi(() => S.menjaj("odsustva", o.id, { stanje: "Odbijeno" }), "Odbijeno."))]
       : dugme("Povuci", () => radi(() => S.brisi("odsustva", o.id), "Zahtev je povučen."))));
@@ -80,6 +103,7 @@
   }
 
   const STR = {
+    Kalendar: kalendar,
     Pregled() {
       const x = [...D.nalozi.filter(n => !n.aktivan).map(redPristupa), ...D.odsustva.filter(o => o.stanje === "Čeka").map(redOdsustva), ...D.zadaci.filter(kasni).map(redZadatka),
         ...D.zaposleni.filter(z => z.status !== "Otišao" && fali(z.id)).map(z => stavka(z.ime, `Papiri: još ${fali(z.id)} od ${Object.keys(PAPIRI).length}`, dugme("Otvori", () => urediZaposlenog(z))))];
@@ -92,7 +116,7 @@
     "Moji podaci"() { const z = D.zaposleni[0]; return [glava("Moji podaci", "studio", "Šta piše o tebi."), z ? el("ul", { class: "lista" }, [["Ime i prezime", z.ime], ["Uloga", z.uloga], ["Grana", z.grana], ["Vrsta saradnje", z.vrsta], ["Počinje", datum(z.pocetak)], ["E-pošta", z.email], ["Telefon", z.telefon]].map(([a, b]) => stavka(a, b || "Nije upisano"))) : el("p", { class: "prazno" }, "Tvoji podaci još nisu upisani."), el("p", {}, "Ako nešto nije tačno, javi vlasniku.")]; }
   };
   function crtaj() {
-    const s = vl() ? ["Pregled", "Zaposleni", "Zadaci", "Odsustva", "Pristup"] : ["Zadaci", "Odsustva", "Moji podaci"]; if (!s.includes(str)) str = s[0];
+    const s = vl() ? ["Pregled", "Kalendar", "Zaposleni", "Zadaci", "Odsustva", "Pristup"] : ["Zadaci", "Kalendar", "Odsustva", "Moji podaci"]; if (!s.includes(str)) str = s[0];
     app.replaceChildren(...[S.proba && el("div", { class: "proba" }, "Probni režim: podaci su izmišljeni i ne čuvaju se.", el("span", { class: "akc" }, "Gledaj kao", izbor([["vlasnik", "vlasnik"], ["zaposleni", "zaposleni"]], S.kao(), { "aria-label": "Gledaj kao", onchange: e => { S.promeni(e.target.value); str = ""; kreni(); } }))),
       el("header", {}, el("div", { class: "vrh" }, el("div", { class: "ime" }, "Mitich Tim"), el("div", { class: "ko" }, ja.email, !S.proba && dugme("Odjavi se", async () => { await S.odjava(); D = {}; kreni(); }))),
         el("nav", { "aria-label": "Glavni meni" }, s.map(x => el("button", { type: "button", "aria-current": x === str && "page", onclick: () => { str = x; crtaj(); } }, x)))), el("main", {}, STR[str]())].filter(Boolean));

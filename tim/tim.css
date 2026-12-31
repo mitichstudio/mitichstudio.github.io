@@ -39,5 +39,11 @@ dialog h2{margin:0 0 16px;font-size:21px}fieldset{border:0;padding:0;margin:0;di
 .pod{margin-bottom:16px}.baner h1{font-size:32px}.baner p{margin:4px 0 0;font-size:17px}
 h1.baner{font-size:30px;min-height:190px}
 .b-radionica{--slika:url(../assets/3d/systems_L.jpg);--mesto:50% 82%}.b-studio{--slika:url(../assets/3d/studio_L.jpg);--mesto:50% 85%}.b-tastatura{--slika:url(../assets/3d/logic_L.jpg);--mesto:50% 45%}.b-vrata{--slika:url(../assets/3d/logic_L.jpg);--mesto:50% 95%}.b-izlog{--slika:url(../assets/home/hero.jpg);--mesto:50% 5%}
-@media(max-width:560px){main{padding-top:16px}.baner{min-height:190px;padding:16px 18px;background:linear-gradient(to top,#0c0e14e6,#0c0e1400 75%),var(--slika) center/cover #171a24}.pod button{width:100%}.baner h1{font-size:28px}}
+.mozak{position:relative;border-radius:14px;overflow:hidden;background:#0d0f17;color:#fff;margin-bottom:8px}
+.mozak canvas{display:block;width:100%;height:min(800px,86vh);cursor:grab;touch-action:pan-y}.mozak canvas:active{cursor:grabbing}
+.mvrh,.mdno{padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;pointer-events:none}.mvrh{position:absolute;left:0;right:0;top:0}
+.mozak button{pointer-events:auto;background:#1c2030e6;color:#fff;border-color:#4a5069;min-width:44px}
+.mdno ul{list-style:none;margin:0;padding:0;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 16px}.mdno li{white-space:nowrap}.mdno li::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--b)}
+.g0{--b:#9a97f2}.g1{--b:#55c4a4}.g2{--b:#f09a60}.g3{--b:#efcd6e}.pom{color:var(--dim);font-size:15px}
+@media(max-width:560px){main{padding-top:16px}.baner{min-height:190px;padding:16px 18px;background:linear-gradient(to top,#0c0e14e6,#0c0e1400 75%),var(--slika) center/cover #171a24}.pod button{flex:1 1 auto;width:100%}.mvrh,.mdno{padding:12px}.mvrh .akc{gap:6px}.mvrh button{padding:8px 12px}.mozak canvas{height:min(600px,78vh)}.mdno ul{flex:1;display:grid;grid-template-columns:auto auto;justify-content:start}.baner h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){#poruka{transition:none}}
