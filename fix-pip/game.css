@@ -85,3 +85,9 @@ h1, h2, h3, p { margin: 0; } h2 { font-weight: 800; font-size: clamp(1.7rem, 4.2
 @media (max-height: 520px), (max-aspect-ratio: 1/1) and (max-height: 740px) { .prog { gap: 6px; } .prog__row { min-height: 46px; padding: 5px 8px; gap: 5px; } .prog__name { width: auto; flex-direction: column; min-width: 54px; font-size: .78rem; line-height: 1.25; } .bl, .slot { width: 34px; height: 34px; } .bl svg { width: 22px; height: 22px; } .pal { justify-content: space-between; } .pal button { min-width: 0; font-size: 0; gap: 0; } .pal .bl { width: 48px; height: 42px; } .acts .btn { min-height: 44px; } .side { gap: 9px; padding-top: 10px; } .task { font-size: .95rem; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .play { grid-template-columns: 1fr 340px; } .play .side { padding: 58px 16px 10px; gap: 7px; } .bar p { display: none; } .bar { grid-template-columns: 46px 1fr 46px 46px 0; } #hint { grid-column: 3; } #sound { grid-column: 4; } .title__box { width: 34vw; } .title__box p { font-size: 1rem; } }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .tray { min-height: 0; } .tray button { zoom: .72; } .end__box { width: 33vw; } .end__box h2 { font-size: 1.9rem; } .end__box p { margin: 8px 0 14px; font-size: .95rem; } }
+
+/* what the gear in your hand can do on each peg */
+.arm .peg.fit::after { border-color: #7fe08a; opacity: 1; transform: scale(1.3); box-shadow: 0 0 18px rgba(127, 224, 138, .75); } .arm .peg.no { opacity: .3; } .arm .peg.no::after { opacity: 0; } .peg.near::after { border-width: 5px; }
+@media (max-height: 460px) { .side .task { font-size: .86rem; line-height: 1.3; } .prog .slot, .prog .bl { width: 27px; height: 27px; } .prog__row { padding: 5px 8px; } }
+/* the arrow on the table: where Pip looks */
+.face { position: absolute; z-index: 1; pointer-events: none; } .face svg { width: 100%; height: 100%; } .face path { fill: none; stroke: #e2502f; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
